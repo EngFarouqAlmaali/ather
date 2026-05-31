@@ -1,0 +1,1329 @@
+/* ================================================================ */
+/* AETHER ENGINE — PROPERTY OF BYTEMASTERS SOFTWARE ORGANISATION     */
+/* CHIEF ARCHITECT & DEVELOPER: ENGINEER. FAROUQ AL-MAALI               */
+/* ================================================================ */
+
+/* ================================================================ */
+/* SECTION 1: FONT IMPORTS                                           */
+/* ================================================================ */
+@font-face {
+    font-display: swap;
+    font-family: "Mona Sans";
+    src:
+        url("https://assets.codepen.io/64/Mona-Sans.woff2") format("woff2 supports variations"),
+        url("https://assets.codepen.io/64/Mona-Sans.woff2") format("woff2-variations");
+    font-weight: 100 1000;
+}
+
+/* ================================================================ */
+/* SECTION 2: CSS CUSTOM PROPERTIES — ANIMATABLE TYPED VARIABLES     */
+/* REGISTERED VIA @PROPERTY FOR SMOOTH INTERPOLATION                 */
+/* ================================================================ */
+
+@layer properties {
+
+    @property --angle {
+        syntax: "<angle>";
+        initial-value: -90deg;
+        inherits: true;
+    }
+
+    @property --icon-offset {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+
+    @property --shadow-width {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+
+    @property --selector-width {
+        syntax: "<number>";
+        initial-value: 100;
+        inherits: true;
+    }
+
+    @property --border-width {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+
+    @property --item-opacity {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+
+    @property --is-selected {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+
+    @property --color-accent-on {
+        syntax: "<color>";
+        initial-value: hsl(270 100% 72%);
+        inherits: true;
+    }
+
+    @property --color-accent-on-darker {
+        syntax: "<color>";
+        initial-value: hsl(270 98% 61%);
+        inherits: true;
+    }
+
+    @property --color-shadow {
+        syntax: "<color>";
+        initial-value: hsl(270 80% 40% / 0.6);
+        inherits: true;
+    }
+
+    @property --color-shadow-darker {
+        syntax: "<color>";
+        initial-value: hsl(270 70% 30% / 0.6);
+        inherits: true;
+    }
+
+    @property --audio-bass {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+
+    @property --audio-treble {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+
+    @property --audio-glow {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+}
+
+/* ================================================================ */
+/* SECTION 3: ROOT DESIGN TOKENS — DEFAULTS (OVERRIDDEN BY JS)       */
+/* ================================================================ */
+
+:root {
+    /* ---- ICON SVG DATA URIS ---- */
+    --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c-1.12 0-2.2.18-3.2.51a7.003 7.003 0 0 0 7.69 10.02A8.964 8.964 0 0 1 12 2z'/%3E%3C/svg%3E");
+    --icon-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l1.79 5.44L19 8.24l-4.3 3.14 1.63 5.2L12 13.76 7.67 16.2l1.63-5.2L4 8.24l5.21-.8L12 2z'/%3E%3C/svg%3E");
+    --icon-flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c-3.33 4.2-3.33 6.86-2.5 9.97 1.11 4.27 5.5 6.57 6.5 6.87.72.21 1.5-.3 1.5-1.07 0-1.88-1.63-3.02-1.63-4.9 0-1.47.56-2.96 1.5-4.3C16.86 7.86 14.67 4.5 12 2.5z'/%3E%3C/svg%3E");
+    --icon-snowflake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l.87 2.59L16 5.1l-2.06 1.5L14.5 9 12 7.77 9.5 9l.56-2.4L8 5.1l3.13-.51L12 2zm0 7.5l1.93 1.11L12 12.72 10.07 10.61 12 9.5zm-6.5 2.5 2.05-.34.04 2.16L5.5 14l2.21 1.55L6.17 18l1.63 1.63L12 16.36l4.2 3.27L17.83 18l-1.53-2.45L19.5 14l-1.09-.24.04-2.16 2.05.34-.05 1.66 1.6-1.12-1.6-1.12.05 1.66z'/%3E%3C/svg%3E");
+    --icon-flash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 21h-1l1-7H6l7-12v7h4l-6 12z'/%3E%3C/svg%3E");
+    --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0-4v3m0 16v3m8-8h-3M5 12H2m13.36-7.36-2.12 2.12M8.76 15.24l-2.12 2.12m0-10.48 2.12 2.12M18.24 15.24l2.12 2.12'/%3E%3C/svg%3E");
+
+    /* ICON ASSIGNMENT — EACH SLOT MAPS TO A RADIAL MENU ITEM */
+    --icon-1: var(--icon-moon);
+    --icon-2: var(--icon-spark);
+    --icon-3: var(--icon-flame);
+    --icon-4: var(--icon-snowflake);
+    --icon-5: var(--icon-flash);
+    --icon-6: var(--icon-sun);
+
+    /* KNOB ACCENT COLORS — DYNAMICALLY DRIVEN BY SELECTED ANGLE */
+    --color-accent-on-code: 270deg 100% 72%;
+    --color-accent-on-darker-code: 270deg 98% 61%;
+    --color-accent-on: hsl(var(--color-accent-on-code) / 1);
+    --color-accent-on-darker: hsl(var(--color-accent-on-darker-code) / 1);
+
+    /* THEME COLOR DEFAULTS — OBSIDIAN (OVERWRITTEN BY JS AT RUNTIME) */
+    --scene-bg: hsl(240 10% 6%);
+    --panel-bg: hsl(240 10% 8%);
+    --panel-border: hsl(240 10% 14%);
+    --inner-bg: hsl(240 8% 11%);
+    --outer-bg: hsl(240 10% 5%);
+    --border-bg: hsl(240 10% 9%);
+    --color-grey: hsl(240 8% 12%);
+    --color-dark-grey: hsl(240 8% 16%);
+    --color-accent-off: hsl(250 18% 38%);
+    --color-accent-off-darker: hsl(250 20% 30%);
+    --text-primary: hsl(240 10% 90%);
+    --text-secondary: hsl(240 8% 55%);
+    --text-accent: hsl(270 100% 75%);
+    --orb-1: hsl(270 80% 30% / 0.25);
+    --orb-2: hsl(240 60% 20% / 0.15);
+    --orb-3: hsl(260 70% 25% / 0.10);
+    --invert: 100%;
+
+    /* SELECTOR MECHANICS */
+    --angle: -90deg;
+    --angle-offset: 90deg;
+    --rotation: 0;
+    --is-active: 0;
+    --icon-offset: 100;
+    --icon-opacity: 0.45;
+    --item-opacity: 0;
+
+    /* SHADOW SYSTEM */
+    --shadow:
+        rgba(0, 0, 0, 0.18) 0px 0px 2px -0.5px,
+        rgba(0, 0, 0, 0.18) 0px 1px 5px -1px,
+        rgba(0, 0, 0, 0.18) 0px 4px 12px -1.5px,
+        rgba(0, 0, 0, 0.18) 0px 9px 28px -2px,
+        rgba(0, 0, 0, 0.18) 0px 24px 72px -2.5px;
+
+    /* ANIMATION CURVES */
+    --cubic-bezier: cubic-bezier(0.44, -0.9, 0.31, 1.55);
+    --ease-theme: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    /* TYPOGRAPHY */
+    --font-display: "Syne", sans-serif;
+    --font-mono: "DM Mono", monospace;
+}
+
+/* ================================================================ */
+/* SECTION 4: GLOBAL RESET & BASE STYLES                             */
+/* ================================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-mono);
+    background: var(--scene-bg);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+/* ================================================================ */
+/* SECTION 5: AMBIENT BACKGROUND — ANIMATED COLOUR ORBS + NOISE     */
+/* ================================================================ */
+
+/* FIXED LAYER BEHIND EVERYTHING */
+.ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* SOFT GLOWING ORBS THAT SHIFT POSITION ON THEME CHANGE */
+.ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    transition:
+        background 1.2s var(--ease-theme),
+        width 1.2s var(--ease-theme),
+        height 1.2s var(--ease-theme),
+        top 2s var(--ease-theme),
+        left 2s var(--ease-theme);
+}
+
+.orb-1 {
+    width: 55vmax;
+    height: 55vmax;
+    background: var(--orb-1);
+    top: 5%;
+    left: 5%;
+}
+
+.orb-2 {
+    width: 40vmax;
+    height: 40vmax;
+    background: var(--orb-2);
+    bottom: 5%;
+    right: 8%;
+}
+
+.orb-3 {
+    width: 30vmax;
+    height: 30vmax;
+    background: var(--orb-3);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* GRAIN TEXTURE OVERLAY FOR DEPTH AND MATERIAL FEEL */
+.noise-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    pointer-events: none;
+}
+
+/* ================================================================ */
+/* SECTION 6: FULL-SCREEN FLASH OVERLAY — FIRES ON THEME CHANGE     */
+/* ================================================================ */
+
+.theme-transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* KEYFRAME: QUICK FLASH AND FADE OUT */
+@keyframes theme-flash {
+    0% {
+        opacity: 0.28;
+    }
+
+    25% {
+        opacity: 0.12;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.theme-transition-overlay.flash {
+    animation: theme-flash 0.55s var(--ease-theme) forwards;
+}
+
+/* ================================================================ */
+/* SECTION 7: MAIN LAYOUT — TWO-PANEL SPLIT                          */
+/* ================================================================ */
+
+main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+}
+
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+}
+
+/* ================================================================ */
+/* SECTION 8: PANELS — LEFT INFO PANEL & RIGHT SELECTOR PANEL        */
+/* ================================================================ */
+
+.panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    overflow: hidden;
+    transition: background 1s var(--ease-theme);
+}
+
+/* LEFT INFO PANEL — DARK GLASS FEEL */
+.panel--info {
+    background: var(--panel-bg);
+    border-right: 1px solid var(--panel-border);
+    justify-content: space-between;
+    transition:
+        background 1.2s var(--ease-theme),
+        border-color 1.2s var(--ease-theme);
+}
+
+/* SUBTLE DIVIDING LINE AS A PSEUDO-ELEMENT */
+.panel--info::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            var(--text-accent) 40%,
+            var(--text-accent) 60%,
+            transparent 100%);
+    opacity: 0.25;
+    transition: background 1s var(--ease-theme);
+}
+
+/* RIGHT SELECTOR PANEL — TRANSPARENT, SHOWS AMBIENT BG */
+.panel--selector {
+    background: transparent;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* ================================================================ */
+/* SECTION 9: LEFT PANEL CONTENTS                                    */
+/* ================================================================ */
+
+/* LOGO / WORDMARK ROW */
+.panel__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-mark {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 6px;
+    background: var(--text-accent);
+    color: var(--scene-bg);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    transition: background 1s var(--ease-theme);
+    flex-shrink: 0;
+}
+
+.logo-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    transition: color 1s var(--ease-theme);
+}
+
+/* LARGE THEME NAME DISPLAY */
+.theme-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.theme-display__label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--text-secondary);
+    transition: color 1s var(--ease-theme);
+}
+
+.theme-display__name {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    transition: color 0.6s var(--ease-theme);
+}
+
+.theme-display__desc {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 28ch;
+    transition: color 0.8s var(--ease-theme);
+}
+
+/* ================================================================ */
+/* AUDIO UPLOAD SECTOR — STEALTH CYBER-NOIR STYLING                 */
+/* ================================================================ */
+
+.audio-sector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+    background: rgba(127, 127, 127, 0.02);
+    border: 1px solid rgba(127, 127, 127, 0.1);
+    border-radius: 8px;
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.05s linear;
+}
+
+.audio-upload-wrapper {
+    position: relative;
+}
+
+#audio-upload {
+    display: none;
+}
+
+.audio-upload-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--text-accent);
+    border-radius: 4px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.05s linear;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-accent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.audio-upload-btn:hover {
+    background: rgba(127, 127, 127, 0.08);
+    border-color: var(--text-accent);
+    box-shadow: 0 0 12px var(--text-accent);
+    opacity: 1;
+}
+
+.audio-upload-icon {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.audio-upload-text {
+    flex: 1;
+}
+
+.audio-play-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem;
+    background: rgba(var(--text-accent-rgb), 0.12);
+    border: 1px solid var(--text-accent);
+    border-radius: 4px;
+    color: var(--text-accent);
+    cursor: pointer;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    text-transform: uppercase;
+    transition:
+        background 0.2s ease,
+        box-shadow 0.05s linear,
+        transform 0.2s ease;
+}
+
+.audio-play-btn:hover:not(:disabled) {
+    background: rgba(var(--text-accent-rgb), 0.2);
+    box-shadow: 0 0 16px rgba(var(--text-accent-rgb), 0.25);
+}
+
+.audio-play-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.audio-play-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.audio-play-btn.playing {
+    background: rgba(var(--text-accent-rgb), 0.2);
+    animation: audio-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes audio-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(var(--text-accent-rgb), 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(var(--text-accent-rgb), 0.3);
+    }
+}
+
+.audio-status {
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+    letter-spacing: 0.15em;
+    min-height: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* ---- THEME META SECTION ---- */
+.theme-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* COLOR SWATCH ROW */
+.swatch-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.swatch {
+    display: block;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.swatch:hover {
+    transform: scale(1.2);
+}
+
+/* META KEY-VALUE GRID */
+.meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.meta-item__key {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--text-secondary);
+    opacity: 0.7;
+    transition: color 1s var(--ease-theme);
+}
+
+.meta-item__val {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--text-accent);
+    font-weight: 500;
+    transition: color 0.6s var(--ease-theme);
+}
+
+/* ---- FOOTER: HINT TEXT + PROGRESS DOTS ---- */
+.panel__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-hint {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    transition: color 1s var(--ease-theme);
+}
+
+/* PAGINATION DOTS — ONE PER THEME */
+.footer-dots {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.dot {
+    display: block;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    opacity: 0.3;
+    transition:
+        background 0.4s ease,
+        opacity 0.4s ease,
+        transform 0.4s var(--cubic-bezier);
+}
+
+.dot--active {
+    background: var(--text-accent);
+    opacity: 1;
+    transform: scale(1.5);
+}
+
+/* ================================================================ */
+/* SECTION 10: RIGHT PANEL CONTENTS                                  */
+/* ================================================================ */
+
+/* INSTRUCTION TEXT ABOVE THE WHEEL */
+.selector-instruction {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    text-align: center;
+    transition: color 1s var(--ease-theme);
+}
+
+/* ================================================================ */
+/* SECTION 11: THE ORIGINAL SELECTOR BUTTON — SHAPE FULLY PRESERVED */
+/* ALL ORIGINAL MECHANICS (KNOB, RADIAL ITEMS, ANIMATION) INTACT    */
+/* ================================================================ */
+
+/* OUTER CONTAINER — CIRCLE BASE */
+.selector {
+    --radius: clamp(100px, 16vmin, 160px);
+    --shadow-width: calc(var(--radius) / 13);
+    --knob-color: linear-gradient(to bottom,
+            var(--color-accent-off),
+            var(--color-accent-off-darker));
+
+    width: var(--radius);
+    aspect-ratio: 1 / 1;
+    position: relative;
+    border-radius: 100000px;
+    background: var(--color-dark-grey);
+    box-shadow:
+        inset rgba(0, 0, 0, 0.2) 0px 0px 2px -1px,
+        inset rgba(0, 0, 0, 0.2) 0px 2px 8px -2px,
+        inset rgba(0, 0, 0, 0.2) 0px 8px 34px -2px;
+    transition:
+        background 0.6s var(--ease-theme),
+        --color-accent-on 0.3s ease 0.2s,
+        --color-accent-on-darker 0.3s ease 0.2s;
+}
+
+/* INNER ROTATING KNOB ELEMENT */
+.selector .knob {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    transform: rotate(calc(var(--angle) + var(--angle-offset)));
+    transition: transform 0.4s var(--cubic-bezier);
+    z-index: 2;
+    cursor: pointer;
+    border-radius: 100000px;
+}
+
+/* SHARED PSEUDO-ELEMENT SETUP FOR KNOB */
+.selector .knob::before,
+.selector .knob::after {
+    content: "";
+    display: block;
+    position: absolute;
+}
+
+/* THE PROTRUDING INDICATOR PIN ON THE KNOB */
+.selector .knob::after {
+    width: 4%;
+    height: 14%;
+    background: var(--knob-color);
+    box-shadow:
+        0 0 1px rgba(0, 0, 0, 0.5),
+        0 0 2px 1px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px var(--color-accent-on),
+        inset 0 -1px 2px var(--color-accent-on-darker),
+        0 0 calc(var(--is-active) * 4px) var(--color-accent-on),
+        0 0 calc(var(--is-active) * 16px) hsl(var(--color-accent-on-code) / 0.5);
+    top: 16px;
+    border-radius: 100000px;
+    transition:
+        box-shadow 0.4s ease,
+        background 0.3s ease;
+}
+
+/* ACTIVE PRESS SCALE EFFECT */
+.selector .knob:active::after {
+    transform: scale(0.93);
+}
+
+/* HOVER STATE — ACCENT COLOUR FLIP ON KNOB */
+.selector .knob:hover {
+    --knob-color: linear-gradient(to top,
+            var(--color-accent-on),
+            var(--color-accent-on-darker));
+}
+
+/* ACTIVE STATE — WHEN WHEEL IS OPEN */
+.selector.active {
+    --is-active: 1;
+    transition:
+        --color-accent-on 0.3s ease 0.2s,
+        --color-accent-on-darker 0.3s ease 0.2s;
+}
+
+.selector.active .knob {
+    --knob-color: linear-gradient(to top,
+            var(--color-accent-on),
+            var(--color-accent-on-darker));
+}
+
+/* EXPAND THE UL RING WHEN ACTIVE */
+.selector.active ul {
+    --selector-width: 260;
+    --border-width: 13;
+    --rotation: 0;
+    --icon-offset: 7;
+    --item-opacity: 1;
+}
+
+/* THEME SELECTOR ACTION BUTTONS */
+.selector-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1rem auto 0;
+    width: min(100%, 280px);
+}
+
+.selector-action {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.15s ease;
+}
+
+.selector-action:hover,
+.selector-action:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: var(--text-accent);
+    transform: translateY(-1px);
+}
+
+.selector-action:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 4px;
+}
+
+/* INSET SHADOW ON INNER RING WHEN OPEN */
+.selector.active ul::before {
+    box-shadow:
+        inset 0 0 10px rgba(0, 0, 0, 0.25),
+        inset rgba(0, 0, 0, 0.2) 0px 0px 1px -1px,
+        inset rgba(0, 0, 0, 0.18) 0px 2px 5px -2px,
+        inset rgba(0, 0, 0, 0.07) 0px 8px 24px -4px;
+}
+
+/* ALL ITEMS DESELECTED WHEN WHEEL IS OPEN */
+.selector.active ul li {
+    --is-selected: 0;
+}
+
+/* STAGGERED ROTATION TRANSITIONS FOR EACH ITEM — BLOOM EFFECT */
+.selector.active ul li:nth-child(1) {
+    transform: rotate(0deg);
+    transition:
+        transform 0.5s ease 0s,
+        --icon-offset 0.5s ease,
+        --item-opacity 0.5s ease 0.2s;
+}
+
+.selector.active ul li:nth-child(2) {
+    transform: rotate(60deg);
+    transition:
+        transform 0.5s ease 0.05s,
+        --icon-offset 0.5s ease,
+        --item-opacity 0.5s ease 0.2s;
+}
+
+.selector.active ul li:nth-child(3) {
+    transform: rotate(120deg);
+    transition:
+        transform 0.5s ease 0.1s,
+        --icon-offset 0.5s ease,
+        --item-opacity 0.5s ease 0.2s;
+}
+
+.selector.active ul li:nth-child(4) {
+    transform: rotate(180deg);
+    transition:
+        transform 0.5s ease 0.15s,
+        --icon-offset 0.5s ease,
+        --item-opacity 0.5s ease 0.2s;
+}
+
+.selector.active ul li:nth-child(5) {
+    transform: rotate(240deg);
+    transition:
+        transform 0.5s ease 0.2s,
+        --icon-offset 0.5s ease,
+        --item-opacity 0.5s ease 0.2s;
+}
+
+.selector.active ul li:nth-child(6) {
+    transform: rotate(300deg);
+    transition:
+        transform 0.5s ease 0.25s,
+        --icon-offset 0.5s ease,
+        --item-opacity 0.5s ease 0.2s;
+}
+
+/* OUTER RING HALO / BORDER LAYER */
+.selector::after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 100000px;
+    background-image: linear-gradient(to bottom,
+            var(--scene-bg),
+            var(--color-grey));
+    box-shadow: 0 0 calc(var(--radius) / 30) rgba(0, 0, 0, 0.4);
+    transition:
+        background-image 0.3s ease,
+        transform 0.15s ease;
+    transform: scale(1);
+}
+
+/* ================================================================ */
+/* SECTION 12: SELECTOR UL — RADIAL LIST CONTAINER                   */
+/* ================================================================ */
+
+.selector ul {
+    --selector-width: 90;
+    --border-width: 0;
+
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.selector ul::before,
+.selector ul::after {
+    content: "";
+    display: block;
+    position: absolute;
+}
+
+/* INNER CIRCLE — GLASS SURFACE */
+.selector ul::before {
+    transition:
+        --selector-width 0.3s ease,
+        --color-accent-on-code 0.3s ease,
+        --color-accent-on-darker-code 0.3s ease;
+    width: calc(var(--selector-width) * 1%);
+    height: calc(var(--selector-width) * 1%);
+    border-radius: 100000px;
+    box-shadow:
+        var(--shadow),
+        0 calc(var(--radius) / -10) 120px calc(var(--radius) / 5) rgba(0, 0, 0, 0.06);
+    background: var(--inner-bg);
+    transition: background 0.8s var(--ease-theme);
+}
+
+/* OUTER BORDER RING WITH ACCENT GLOW */
+.selector ul::after {
+    --color-shadow: hsl(var(--color-accent-on-code) / 0.6);
+    --color-shadow-darker: hsl(var(--color-accent-on-darker-code) / 0.6);
+    --shadow-width: calc(var(--is-active) * calc(var(--radius) / 13));
+
+    transition:
+        --border-width 0.35s var(--cubic-bezier) 0.2s,
+        box-shadow 0.35s var(--cubic-bezier) 0.2s,
+        --color-accent-on 0.2s ease,
+        --color-accent-on-darker 0.2s ease;
+
+    width: calc(calc(100% + calc(var(--radius) / 9)) + calc(var(--border-width) * 2px));
+    height: calc(calc(100% + calc(var(--radius) / 9)) + calc(var(--border-width) * 2px));
+    border-radius: 100000px;
+    box-shadow:
+        0 0 calc(var(--is-active) * 2px) var(--color-shadow-darker),
+        0 0 calc(var(--is-active) * 6px) var(--color-shadow),
+        0 0 0 var(--shadow-width) var(--outer-bg),
+        var(--shadow);
+    background: var(--border-bg);
+    transition: background 0.8s var(--ease-theme);
+}
+
+/* ================================================================ */
+/* SECTION 13: SELECTOR LIST ITEMS — RADIAL POSITION & ICONS         */
+/* ================================================================ */
+
+/* EACH LI IS A VERTICAL BAR ROTATED AROUND THE CENTRE */
+.selector ul li {
+    position: absolute;
+    width: 25%;
+    height: 120%;
+    left: 0;
+    right: 0;
+    top: -70%;
+    margin: auto;
+    transform-origin: bottom center;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    opacity: var(--item-opacity);
+    transition: opacity 0.3s ease;
+}
+
+/* HIDE LABEL TEXT — ICONS ONLY */
+.selector ul li>span {
+    display: none;
+}
+
+/* INVISIBLE RADIO INPUT COVERS THE ICON AREA FOR CLICK TARGETING */
+.selector ul li>input[type="radio"] {
+    all: unset;
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+}
+
+/* SHARED PSEUDO SETUP FOR LI */
+.selector ul li::before,
+.selector ul li::after {
+    content: "";
+    display: block;
+    position: absolute;
+}
+
+/* GLOW BLOOM BEHIND THE ICON WHEN SELECTED */
+.selector ul li::before {
+    --op: opacity(var(--is-selected));
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--color-accent-on);
+    box-shadow: 0 0 6px var(--color-accent-on-darker);
+    transform: translateY(175%) scaleX(1.5);
+    filter: blur(12px) var(--op) saturate(2);
+    transition: --is-selected 0.2s ease 0.2s;
+}
+
+/* ICON DISPLAY — USES BACKGROUND-IMAGE SVG DATA URI */
+.selector ul li::after {
+    --iv: invert(var(--invert));
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+    opacity: var(--icon-opacity);
+    filter: var(--iv);
+}
+
+/* ICON ASSIGNMENT PER ITEM SLOT */
+.selector ul li:nth-child(1)::after {
+    background: var(--icon-1) no-repeat center top 15% / contain;
+}
+
+.selector ul li:nth-child(2)::after {
+    background: var(--icon-2) no-repeat center top 15% / contain;
+}
+
+.selector ul li:nth-child(3)::after {
+    background: var(--icon-3) no-repeat center top 15% / contain;
+}
+
+.selector ul li:nth-child(4)::after {
+    background: var(--icon-4) no-repeat center top 15% / contain;
+}
+
+.selector ul li:nth-child(5)::after {
+    background: var(--icon-5) no-repeat center top 15% / contain;
+}
+
+.selector ul li:nth-child(6)::after {
+    background: var(--icon-6) no-repeat center top 15% / contain;
+}
+
+/* ICON AND RADIO INPUT SHARE THE SAME TOP OFFSET */
+.selector ul li::after,
+.selector ul li>input[type="radio"] {
+    top: calc(var(--icon-offset) * 1%);
+}
+
+/* COUNTER-ROTATE CERTAIN ICONS TO KEEP THEM UPRIGHT */
+.selector ul li:nth-child(2)::after {
+    transform: rotate(300deg);
+}
+
+.selector ul li:nth-child(3)::after,
+.selector ul li:nth-child(5)::after {
+    transform: rotate(30deg);
+}
+
+.selector ul li:nth-child(6)::after {
+    transform: rotate(60deg);
+}
+
+/* ================================================================ */
+/* SECTION 14: CSS :HAS() — PURE-CSS SELECTION STATE ENGINE          */
+/* DRIVES KNOB ROTATION AND ACCENT COLOUR BASED ON CHECKED RADIO     */
+/* ================================================================ */
+
+.selector:has(li:nth-child(1) input[type="radio"]:checked) {
+    --angle: calc(calc((360deg / 6) * 0) - var(--angle-offset));
+    --color-accent-on-code: var(--angle) 100% 72%;
+    --color-accent-on-darker-code: var(--angle) 98% 61%;
+    --color-accent-on: hsl(var(--color-accent-on-code) / 1);
+    --color-accent-on-darker: hsl(var(--color-accent-on-darker-code) / 1);
+}
+
+.selector:has(li:nth-child(1) input[type="radio"]:checked) li:nth-child(1) {
+    --icon-opacity: 1;
+    --is-selected: 1;
+}
+
+.selector:has(li:nth-child(2) input[type="radio"]:checked) {
+    --angle: calc(calc((360deg / 6) * 1) - var(--angle-offset));
+    --color-accent-on-code: var(--angle) 100% 72%;
+    --color-accent-on-darker-code: var(--angle) 98% 61%;
+    --color-accent-on: hsl(var(--color-accent-on-code) / 1);
+    --color-accent-on-darker: hsl(var(--color-accent-on-darker-code) / 1);
+}
+
+.selector:has(li:nth-child(2) input[type="radio"]:checked) li:nth-child(2) {
+    --icon-opacity: 1;
+    --is-selected: 1;
+}
+
+.selector:has(li:nth-child(3) input[type="radio"]:checked) {
+    --angle: calc(calc((360deg / 6) * 2) - var(--angle-offset));
+    --color-accent-on-code: var(--angle) 100% 72%;
+    --color-accent-on-darker-code: var(--angle) 98% 61%;
+    --color-accent-on: hsl(var(--color-accent-on-code) / 1);
+    --color-accent-on-darker: hsl(var(--color-accent-on-darker-code) / 1);
+}
+
+.selector:has(li:nth-child(3) input[type="radio"]:checked) li:nth-child(3) {
+    --icon-opacity: 1;
+    --is-selected: 1;
+}
+
+.selector:has(li:nth-child(4) input[type="radio"]:checked) {
+    --angle: calc(calc((360deg / 6) * 3) - var(--angle-offset));
+    --color-accent-on-code: var(--angle) 100% 72%;
+    --color-accent-on-darker-code: var(--angle) 98% 61%;
+    --color-accent-on: hsl(var(--color-accent-on-code) / 1);
+    --color-accent-on-darker: hsl(var(--color-accent-on-darker-code) / 1);
+}
+
+.selector:has(li:nth-child(4) input[type="radio"]:checked) li:nth-child(4) {
+    --icon-opacity: 1;
+    --is-selected: 1;
+}
+
+.selector:has(li:nth-child(5) input[type="radio"]:checked) {
+    --angle: calc(calc((360deg / 6) * 4) - var(--angle-offset));
+    --color-accent-on-code: var(--angle) 100% 72%;
+    --color-accent-on-darker-code: var(--angle) 98% 61%;
+    --color-accent-on: hsl(var(--color-accent-on-code) / 1);
+    --color-accent-on-darker: hsl(var(--color-accent-on-darker-code) / 1);
+}
+
+.selector:has(li:nth-child(5) input[type="radio"]:checked) li:nth-child(5) {
+    --icon-opacity: 1;
+    --is-selected: 1;
+}
+
+.selector:has(li:nth-child(6) input[type="radio"]:checked) {
+    --angle: calc(calc((360deg / 6) * 5) - var(--angle-offset));
+    --color-accent-on-code: var(--angle) 100% 72%;
+    --color-accent-on-darker-code: var(--angle) 98% 61%;
+    --color-accent-on: hsl(var(--color-accent-on-code) / 1);
+    --color-accent-on-darker: hsl(var(--color-accent-on-darker-code) / 1);
+}
+
+.selector:has(li:nth-child(6) input[type="radio"]:checked) li:nth-child(6) {
+    --icon-opacity: 1;
+    --is-selected: 1;
+}
+
+/* ================================================================ */
+/* SECTION 15: FLOATING THEME LABELS AROUND THE WHEEL                */
+/* POSITIONED USING CSS CUSTOM PROPERTY ANGLES                       */
+/* ================================================================ */
+
+.theme-labels {
+    position: absolute;
+    width: clamp(260px, 40vmin, 360px);
+    height: clamp(260px, 40vmin, 360px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* LABELS APPEAR WHEN THE SELECTOR IS OPEN */
+.selector.active~.theme-labels {
+    opacity: 1;
+}
+
+/* EACH LABEL USES POLAR COORDINATE POSITIONING */
+.theme-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max-content;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    transform:
+        rotate(var(--label-angle)) translateY(-135%) rotate(calc(-1 * var(--label-angle)));
+    transform-origin: center;
+    transition: color 0.6s var(--ease-theme);
+}
+
+/* ================================================================ */
+/* SECTION 16: STATUS BAR — BOTTOM OF RIGHT PANEL                    */
+/* ================================================================ */
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: absolute;
+    bottom: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+/* ANIMATED PULSE DOT — INDICATES LIVE SYSTEM STATE */
+.status-bar__ping {
+    display: block;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--text-accent);
+    animation: ping 2s ease-in-out infinite;
+    transition: background 1s var(--ease-theme);
+    flex-shrink: 0;
+}
+
+@keyframes ping {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+.status-bar__text {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    color: var(--text-secondary);
+    transition: color 1s var(--ease-theme);
+}
+
+/* ================================================================ */
+/* SECTION 17: FOCUS STYLES — KEYBOARD ACCESSIBILITY                 */
+/* ================================================================ */
+
+.selector .knob:focus-visible {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 6px;
+    border-radius: 100000px;
+}
+
+/* ================================================================ */
+/* SECTION 18: RESPONSIVE ADJUSTMENTS                                */
+/* ================================================================ */
+
+@media (max-width: 700px) {
+    .panel--info {
+        padding: 1.5rem;
+    }
+
+    .theme-display__name {
+        font-size: 2.2rem;
+    }
+
+    .theme-labels {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+@media (max-width: 400px) {
+    .meta-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================================================================ */
+/* SECTION 19: AUDIO-REACTIVE EFFECTS — BASS & TREBLE VISUALIZERS   */
+/* ================================================================ */
+
+/* PANEL SCALE MODULATION — BREATHING/PULSING WITH BASS */
+.panel--info {
+    transform: scale(calc(1 + var(--audio-bass, 0) * 0.001));
+    transition: background 1.2s var(--ease-theme);
+}
+
+/* AMBIENT ORBS — SCALE WITH BASS, ROTATE WITH TREBLE */
+.orb-1,
+.orb-2 {
+    transform:
+        scale(calc(1 + var(--audio-bass, 0) * 0.0008)) rotate(calc(var(--audio-treble, 0) * 0.15deg));
+    transition:
+        background 1.2s var(--ease-theme),
+        width 1.2s var(--ease-theme),
+        height 1.2s var(--ease-theme),
+        top 2s var(--ease-theme),
+        left 2s var(--ease-theme);
+}
+
+/* NEON GLOW MODULATION — BOX-SHADOW INTENSITY BOUND TO BASS */
+.panel--info {
+    box-shadow:
+        0 0 calc(var(--audio-glow, 0px) * 1.5) var(--text-accent),
+        inset 0 0 calc(var(--audio-glow, 0px) * 0.5) rgba(127, 127, 127, 0.1);
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.4),
+        0 0 calc(var(--audio-glow, 0px) * 0.8) var(--text-accent);
+}
+
+/* AUDIO SECTOR — REACTIVE GLOW BORDER */
+.audio-sector {
+    box-shadow:
+        0 0 calc(var(--audio-glow, 0px) * 0.6) rgba(127, 127, 127, 0.2),
+        inset 0 0 calc(var(--audio-glow, 0px) * 0.3) rgba(127, 127, 127, 0.05);
+}
+
+/* RAPID TRANSITIONS FOR REAL-TIME AUDIO RESPONSE */
+.orb-1,
+.orb-2,
+.panel--info,
+.knob,
+.audio-sector {
+    transition:
+        transform 0.05s linear,
+        box-shadow 0.05s linear;
+}
+
+/*
+END OF FILE
+*/

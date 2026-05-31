@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AETHER — Settings</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/sidebar-audio.css">
+</head>
+
+<body>
+    <header style="padding:1rem;display:flex;gap:1rem;align-items:center;">
+        <a href="index.html">← Back</a>
+        <h1>Settings</h1>
+    </header>
+    <main style="padding:1.25rem;">
+        <section>
+            <h2>Audio Settings</h2>
+            <label>Enable audio visuals: <input type="checkbox" id="toggle-visuals" checked></label>
+        </section>
+        <section style="margin-top:1rem;">
+            <h2>Preferences</h2>
+            <label>Sidebar collapsed by default: <input type="checkbox" id="pref-sidebar"></label>
+        </section>
+    </main>
+    <script>
+        // Restore basic preferences
+        document.getElementById('pref-sidebar')?.addEventListener('change', (e) => {
+            localStorage.setItem('sidebarHidden', e.target.checked);
+        });
+        const pref = localStorage.getItem('sidebarHidden') === 'true';
+        document.getElementById('pref-sidebar').checked = pref;
+    </script>
+</body>
+
+</html>
